@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Saints Church | God Loves You — Welcome Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --burgundy: #5b1d2a;
+      --burgundy-dark: #3f121c;
+      --gold: #c5a059;
+      --gold-text: #775a19;
+      --gold-light: #e9c176;
+      --cream: #faf8f4;
+      --cream-2: #f2ede4;
+      --border: #e5dfd3;
+      --ink: #2c2926;
+      --muted: #6b6560;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      font-family: 'Lato', system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; }
+
+    .container { max-width: 1152px; margin: 0 auto; padding: 0 24px; width: 100%; }
+    .section { padding: 80px 0; }
+    .section-cream-2 { background: var(--cream-2); }
+    .section-white { background: var(--white); }
+
+    .eyebrow {
+      font-family: 'Lato', sans-serif; font-weight: 700; font-size: 12px;
+      letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold-text);
+    }
+    .section-title { font-size: 40px; line-height: 1.2; letter-spacing: -0.25px; color: var(--ink); }
+    .section-intro { font-size: 16px; line-height: 1.625; color: var(--muted); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 24px; border-radius: 6px; border: 1px solid transparent;
+      background: var(--burgundy); color: var(--cream);
+      font-family: 'Lato', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.2px;
+      cursor: pointer; transition: background 0.2s, color 0.2s;
+    }
+    .btn:hover { background: var(--burgundy-dark); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-outline { background: transparent; border-color: rgba(250,248,244,0.8); color: var(--cream); }
+    .btn-outline:hover { background: rgba(250,248,244,0.1); }
+    .btn-outline-dark { background: var(--white); border-color: var(--burgundy); color: var(--burgundy); }
+    .btn-outline-dark:hover { background: var(--burgundy); color: var(--cream); }
+    .btn-sm { padding: 10px 16px; font-size: 13px; letter-spacing: 0.4px; }
+
+    /* ---------- Header ---------- */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250,248,244,0.97);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .header-inner { height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-name { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 22px; color: var(--ink); line-height: 1; }
+    .nav { display: flex; gap: 32px; align-items: center; }
+    .nav a { font-family: 'Lato', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.4px; color: var(--muted); }
+    .nav a:hover { color: var(--burgundy); }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(27,19,21,0.9) 0%, rgba(27,19,21,0.65) 50%, rgba(27,19,21,0.35) 100%),
+        url("all-saints-altar.jpg") center 35% / cover no-repeat,
+        #1b1315;
+      padding: 112px 0;
+    }
+    .hero-content { max-width: 672px; display: flex; flex-direction: column; gap: 24px; }
+    .hero .eyebrow { color: var(--gold-light); }
+    .hero h1 { font-size: 56px; line-height: 1.1; letter-spacing: -0.5px; color: var(--cream); }
+    .hero p.lead { font-size: 18px; line-height: 1.55; color: rgba(250,248,244,0.9); max-width: 680px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding-top: 4px; }
+
+    /* ---------- Parish story ---------- */
+    .story-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; }
+    .story-photo { position: relative; }
+    .story-photo .frame {
+      position: absolute; top: 12px; left: 12px; right: -12px; bottom: -12px;
+      border: 1px solid var(--gold); border-radius: 12px; z-index: 0;
+    }
+    .story-photo .image-placeholder {
+      position: relative; z-index: 1; aspect-ratio: 4 / 3; border-radius: 12px;
+      border: 1px solid var(--border); overflow: hidden;
+      background: #f2ede4;
+    }
+    .story-photo .image-placeholder img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .story-copy { display: flex; flex-direction: column; gap: 16px; }
+    .story-copy h2 { font-size: 40px; line-height: 1.2; letter-spacing: -0.25px; }
+    .story-copy p { font-size: 16px; line-height: 1.625; color: var(--ink); }
+    .story-copy p.muted { color: var(--muted); }
+    .highlights { margin-top: 8px; border-top: 1px solid var(--border); padding-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); }
+    .highlight { padding-right: 16px; }
+    .highlight + .highlight { border-left: 1px solid var(--gold); padding-left: 17px; }
+    .highlight h4 { font-size: 22px; color: var(--burgundy); line-height: 1.25; }
+    .highlight p { font-size: 14px; color: var(--muted); letter-spacing: 0.1px; line-height: 1.55; margin-top: 4px; }
+
+    /* ---------- Registration form ---------- */
+    .register-head { text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; margin-bottom: 32px; }
+    .register-head .section-intro { max-width: 603px; }
+    .form-card {
+      max-width: 720px; margin: 0 auto;
+      background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+      padding: 33px; box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-weight: 700; font-size: 13px; letter-spacing: 0.4px; color: var(--ink); }
+    .field input {
+      width: 100%; height: 52px; padding: 0 17px;
+      background: var(--cream); border: 1px solid var(--border); border-radius: 8px;
+      font-family: 'Lato', sans-serif; font-size: 16px; color: var(--ink); outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field input::placeholder { color: var(--muted); }
+    .field input:focus { border-color: var(--burgundy); box-shadow: 0 0 0 3px rgba(91,29,42,0.12); }
+    .form-submit { grid-column: 1 / -1; padding-top: 4px; }
+    .form-submit .btn { width: 100%; }
+    .footnote {
+      margin-top: 24px; display: flex; gap: 8px; justify-content: center; align-items: center;
+      font-size: 14px; line-height: 1.6; color: var(--muted); text-align: center;
+    }
+    .footnote svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--gold-text); }
+    .status { margin-top: 16px; text-align: center; font-size: 14px; border-radius: 8px; }
+    .status.ok { background: rgba(91,29,42,0.06); color: var(--burgundy); padding: 14px; font-weight: 700; }
+    .status.err { background: rgba(186,26,26,0.08); color: #ba1a1a; padding: 14px; font-weight: 700; }
+
+    /* ---------- Offering ---------- */
+    .offer-grid { display: grid; grid-template-columns: 6fr 6fr; gap: 48px; align-items: center; }
+    .offer-copy { display: flex; flex-direction: column; gap: 16px; }
+    .offer-copy h2 { font-size: 40px; line-height: 1.2; letter-spacing: -0.25px; }
+    .offer-copy p { font-size: 16px; line-height: 1.625; color: var(--muted); }
+    .offer-card {
+      background: var(--cream); border: 1px solid var(--gold); border-radius: 12px;
+      padding: 33px; display: flex; flex-direction: column; gap: 24px;
+    }
+    .tabs { background: var(--cream-2); border: 1px solid var(--border); border-radius: 8px; padding: 5px; display: flex; }
+    .tab {
+      flex: 1; border: none; background: transparent; border-radius: 6px; padding: 10px 16px; cursor: pointer;
+      font-family: 'Lato', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.4px; color: var(--muted);
+    }
+    .tab.active { background: var(--burgundy); color: var(--cream); }
+    .amounts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .amount {
+      background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 18px 8px; cursor: pointer;
+      font-family: 'Lato', sans-serif; font-weight: 700; font-size: 15px; color: var(--ink);
+      text-align: center; line-height: 1.2; transition: all 0.15s;
+    }
+    .amount small { display: block; font-size: 13px; }
+    .amount.active { background: var(--burgundy); border-color: var(--burgundy); color: var(--cream); }
+    .give-btn { width: 100%; }
+    .offer-note { font-size: 14px; line-height: 1.6; color: var(--muted); text-align: center; }
+
+    /* ---------- Testimonies ---------- */
+    .testi-head { text-align: center; max-width: 672px; margin: 0 auto 40px; display: flex; flex-direction: column; gap: 16px; align-items: center; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .testi {
+      background: var(--white); border: 1px solid var(--border); border-top: 2px solid var(--gold);
+      border-radius: 12px; padding: 26px 25px 25px; display: flex; flex-direction: column; gap: 24px;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+    }
+    .quote-mark { width: 28px; height: 28px; color: var(--gold); }
+    .testi blockquote { font-size: 16px; line-height: 1.625; color: var(--ink); flex: 1; }
+    .testi footer { border-top: 1px solid var(--border); padding-top: 17px; }
+    .testi footer b { display: block; font-weight: 700; font-size: 13px; letter-spacing: 0.4px; color: var(--ink); }
+    .testi footer small { font-size: 14px; color: var(--muted); letter-spacing: 0.1px; }
+
+    /* ---------- FAQ ---------- */
+    .faq-wrap { max-width: 768px; margin: 0 auto; }
+    .faq-head { text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; margin-bottom: 32px; }
+    .faq-list { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item summary {
+      list-style: none; cursor: pointer; padding: 24px 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      font-family: 'Lato', sans-serif; font-weight: 700; font-size: 18px; color: var(--ink);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--gold-text); transition: transform 0.25s; }
+    .faq-item[open] summary svg { transform: rotate(180deg); }
+    .faq-item p { padding: 0 0 24px; font-size: 16px; line-height: 1.625; color: var(--muted); }
+
+    /* ---------- Footer ---------- */
+    .footer { background: var(--burgundy); color: var(--cream); padding: 48px 0 32px; }
+    .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1.2fr; gap: 32px; padding-bottom: 48px; }
+    .footer-brand { display: flex; flex-direction: column; gap: 16px; }
+    .footer-brand .brand-name { color: var(--cream); }
+    .footer-brand p { font-size: 14px; line-height: 1.55; color: rgba(250,248,244,0.85); }
+    .footer h5 { font-family: 'Lato', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 8px; }
+    .footer-col { display: flex; flex-direction: column; gap: 8px; }
+    .footer-col a, .footer-col span { font-size: 14px; letter-spacing: 0.1px; line-height: 1.55; color: rgba(250,248,244,0.85); }
+    .footer-col a:hover { color: var(--gold-light); }
+    .footer-bottom { border-top: 1px solid rgba(197,160,89,0.4); padding-top: 25px; text-align: center; font-size: 14px; letter-spacing: 0.1px; color: rgba(250,248,244,0.8); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1100px) {
+      .nav { display: none; }
+      .hero h1 { font-size: 48px; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      .section { padding: 64px 0; }
+      .story-grid, .offer-grid { grid-template-columns: 1fr; gap: 40px; }
+      .section-title, .story-copy h2, .offer-copy h2 { font-size: 34px; }
+      .hero { padding: 80px 0; }
+      .hero h1 { font-size: 42px; }
+    }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 36px; }
+      .hero p.lead { font-size: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-card, .offer-card { padding: 22px; }
+      .highlights { grid-template-columns: 1fr; gap: 16px; }
+      .highlight + .highlight { border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 16px; }
+      .amounts { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      .header-actions .btn-outline-dark { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ STICKY HEADER ============ -->
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="All Saints Church home">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="12.5" y="2" width="3" height="24" rx="1" fill="#5b1d2a"/>
+          <rect x="6" y="8" width="16" height="3" rx="1" fill="#5b1d2a"/>
+          <circle cx="14" cy="14" r="2" fill="#c5a059"/>
+        </svg>
+        <span class="brand-name">All Saints Church</span>
+      </a>
+      <nav class="nav">
+        <a href="#story">Our Story</a>
+        <a href="#register">Register</a>
+        <a href="#offering">Offering</a>
+        <a href="#testimonies">Testimonies</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-outline-dark btn-sm" href="#offering">Make an Offering</a>
+        <a class="btn btn-sm" href="#register">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ 1. HERO ============ -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">All Saints Church</span>
+          <h1>God Loves You —<br />Welcome Home</h1>
+          <p class="lead">A vibrant Catholic parish community where faith is nourished, families are supported, and all are invited to encounter the grace of Christ. Register as a parishioner today to receive regular spiritual guidance, sacraments, and parish updates.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#register">Register as a Parishioner</a>
+            <a class="btn btn-outline" href="#offering">Make an Offering</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. PARISH STORY ============ -->
+    <section class="section section-cream-2" id="story">
+      <div class="container story-grid">
+        <div class="story-photo">
+          <div class="frame" aria-hidden="true"></div>
+          <div class="image-placeholder">
+            <img src="all-saints-church-exterior.jpg" alt="All Saints Church exterior with white spires, red crosses, and welcoming portico" />
+          </div>
+        </div>
+
+        <div class="story-copy">
+          <span class="eyebrow">Our Parish Story</span>
+          <h2>A Home Built on Faith,<br />Family, and Grace</h2>
+          <p>My dear brothers and sisters in Christ, welcome to All Saints Church. Whether you are new to the neighborhood, returning to the sacraments, or simply seeking a quiet place to pray, know that our doors—and our hearts—are open to you.</p>
+          <p class="muted">Founded over fifty years ago by a small, devoted group of Catholic families who gathered in prayer to build a house of God, All Saints Church has grown from a humble chapel into a thriving spiritual home. Built through the sacrifices, faith, and generosity of generations before us, our parish has stood as a beacon of hope through seasons of both joy and hardship. Over the decades, we have celebrated thousands of baptisms, weddings, First Communions, and Confirmations—always guided by our calling to love God above all else and to serve our neighbors with humility and compassion.</p>
+
+          <div class="highlights">
+            <div class="highlight">
+              <h4>50+ Years of Faith</h4>
+              <p>Serving generations of families</p>
+            </div>
+            <div class="highlight">
+              <h4>Weekly Sacraments</h4>
+              <p>Mass, Confession &amp; Adoration</p>
+            </div>
+            <div class="highlight">
+              <h4>Open to All</h4>
+              <p>A welcoming spiritual home</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. PARISHIONER REGISTRATION FORM ============ -->
+    <section class="section" id="register">
+      <div class="container">
+        <div class="register-head">
+          <span class="eyebrow">Parishioner Registration</span>
+          <h2 class="section-title">Become a Registered Parishioner</h2>
+          <p class="section-intro">Joining our parish family allows me and our pastoral team to stay connected with you, provide spiritual support during life’s milestones and difficult moments, and keep you informed about Mass times, sacraments, and community events. Please complete the short form below.</p>
+        </div>
+
+        <div class="form-card">
+          <form id="registrationForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Full Name</label>
+                <input id="name" name="name" type="text" placeholder="e.g. Catherine Elizabeth Miller" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" placeholder="you@parishfamily.ca" autocomplete="email" required />
+              </div>
+              <div class="field full">
+                <label for="phone">Phone Number</label>
+                <input id="phone" name="phone" type="tel" placeholder="(905) 555-0192" autocomplete="tel" required />
+              </div>
+              <div class="field full">
+                <label for="address">Home Address</label>
+                <input id="address" name="address" type="text" placeholder="Street address, city, and postal code" autocomplete="street-address" required />
+              </div>
+              <div class="form-submit">
+                <button type="submit" class="btn" id="submitBtn">Complete Registration</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="formStatus" class="status" role="status" aria-live="polite" hidden></div>
+
+          <p class="footnote">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>Your personal information is kept strictly confidential and is used solely for parish communication and pastoral care.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. OFFERING & STEWARDSHIP ============ -->
+    <section class="section section-white" id="offering">
+      <div class="container offer-grid">
+        <div class="offer-copy">
+          <span class="eyebrow">Stewardship &amp; Giving</span>
+          <h2>Support the Mission<br />of All Saints Church</h2>
+          <p>Your generous offerings help keep our sanctuary open, support the celebration of the Holy Mass, sustain our youth and charitable outreach programs, and care for those in need within our community. Whether you choose to make a one-time gift or a recurring monthly offering, we are deeply grateful for your stewardship.</p>
+        </div>
+
+        <div class="offer-card">
+          <div class="tabs" role="tablist">
+            <button class="tab active" role="tab" aria-selected="true" type="button">One-Time Offering</button>
+            <button class="tab" role="tab" aria-selected="false" type="button">Monthly Tithe</button>
+          </div>
+
+          <div class="amounts" role="group" aria-label="Select offering amount">
+            <button class="amount" type="button">$25</button>
+            <button class="amount active" type="button">$50</button>
+            <button class="amount" type="button">$100</button>
+            <button class="amount" type="button"><small>Custom</small>Amount</button>
+          </div>
+
+          <a class="btn give-btn" id="giveBtn" href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener">
+            Give Safely Online
+          </a>
+
+          <p class="offer-note">Official donation receipts for tax purposes are issued annually to registered parishioners. Thank you for your kindness—may God bless your generosity a hundredfold.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. TESTIMONIES ============ -->
+    <section class="section section-cream-2" id="testimonies">
+      <div class="container">
+        <div class="testi-head">
+          <span class="eyebrow">Parishioner Testimonies</span>
+          <h2 class="section-title">Stories of Grace &amp; Answered Prayers</h2>
+          <p class="section-intro">God continues to work quietly and powerfully in the lives of His people. Here are a few words shared by members of our All Saints Church family.</p>
+        </div>
+
+        <div class="testi-grid">
+          <article class="testi">
+            <svg class="quote-mark" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M4 20c0-6 3-11 8-13l1.5 2.5C10 11 8.5 13 8.5 15H12v7H4zm12 0c0-6 3-11 8-13l1.5 2.5C22 11 20.5 13 20.5 15H24v7h-8z"/></svg>
+            <blockquote>“When my husband was diagnosed with a serious illness two years ago, I felt completely lost. Father prayed with us every week and the entire parish lifted our family up in the rosary. Today, his doctors are amazed at his recovery. We truly experienced God’s healing mercy through this church.”</blockquote>
+            <footer><b>Maria T.</b><small>Parishioner since 2016</small></footer>
+          </article>
+
+          <article class="testi">
+            <svg class="quote-mark" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M4 20c0-6 3-11 8-13l1.5 2.5C10 11 8.5 13 8.5 15H12v7H4zm12 0c0-6 3-11 8-13l1.5 2.5C22 11 20.5 13 20.5 15H24v7h-8z"/></svg>
+            <blockquote>“I had been away from the Church for nearly fifteen years. Walking through the doors of All Saints Church, I didn’t feel judged—I felt loved. Registering here brought peace back into my home, and my children now look forward to Sunday Mass and youth group every single week.”</blockquote>
+            <footer><b>David &amp; Sarah L.</b><small>Registered Family</small></footer>
+          </article>
+
+          <article class="testi">
+            <svg class="quote-mark" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M4 20c0-6 3-11 8-13l1.5 2.5C10 11 8.5 13 8.5 15H12v7H4zm12 0c0-6 3-11 8-13l1.5 2.5C22 11 20.5 13 20.5 15H24v7h-8z"/></svg>
+            <blockquote>“During a difficult season of unemployment, I leaned on God in adoration at All Saints Church. Not only did our parish help keep us grounded in faith, but a door opened to a new career just when our savings ran out. God is faithful, and He never abandons His children.”</blockquote>
+            <footer><b>Anthony R.</b><small>Parishioner since 2019</small></footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. FAQ ============ -->
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="faq-head">
+          <span class="eyebrow">Questions &amp; Guidance</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Why should I register as a parishioner at All Saints Church? <svg viewBox="0 0 22 22" fill="none"><path d="M5 8l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <p>Registering formally makes you a recognized member of our parish family. It enables us to offer personal pastoral care, issue letters of suitability (such as to serve as a godparent or Confirmation sponsor), prepare your family for sacraments, and keep you updated on parish news and ministries.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is there a fee to register? <svg viewBox="0 0 22 22" fill="none"><path d="M5 8l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <p>There is no fee to register as a parishioner. Offerings are always voluntary and are welcomed as a way to support the mission of the parish.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What spiritual services are available to registered parishioners? <svg viewBox="0 0 22 22" fill="none"><path d="M5 8l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <p>Registered parishioners have access to regular spiritual guidance, the sacraments, pastoral care during life’s milestones and difficult moments, and parish updates about Mass times and community events.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I update my contact information or request a blessing for my home? <svg viewBox="0 0 22 22" fill="none"><path d="M5 8l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <p>Yes. Contact the parish office at office@allsaintschurch.ca or (905) 555-0148 to update your details or to request a home blessing.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 7. FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="12.5" y="2" width="3" height="24" rx="1" fill="#e9c176"/>
+              <rect x="6" y="8" width="16" height="3" rx="1" fill="#e9c176"/>
+              <circle cx="14" cy="14" r="2" fill="#faf8f4"/>
+            </svg>
+            <span class="brand-name">All Saints Church</span>
+          </a>
+          <p>God Loves You — Come, Let Us Walk in Faith Together</p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <a href="#top">Home</a>
+          <a href="#story">Our Story</a>
+          <a href="#register">Register</a>
+          <a href="#offering">Online Offering</a>
+          <a href="#testimonies">Testimonies</a>
+          <a href="#faq">FAQ</a>
+        </div>
+
+        <div class="footer-col">
+          <h5>Parish Office</h5>
+          <span>123 Grace Avenue, Brampton, ON, Canada</span>
+          <span>(905) 555-0148</span>
+          <a href="mailto:office@allsaintschurch.ca">office@allsaintschurch.ca</a>
+        </div>
+
+        <div class="footer-col">
+          <h5>Mass Times</h5>
+          <span>Sunday: 8:30 AM, 10:30 AM &amp; 12:15 PM</span>
+          <span>Monday–Friday: 9:00 AM</span>
+          <span>Saturday Vigil: 5:00 PM</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 All Saints Church. All rights reserved. May the peace of Christ be with you always.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== CONFIG =====
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw46uIa7MMFS228nhYqtYCXhQrg-UntbpQws2ENSNpoDevMFjq269pike1SzlxUnXeV/exec";
+    const PAYMENT_URL = "https://payments.cashfree.com/forms/getaudit";
+
+    // ===== REGISTRATION FORM =====
+    const form = document.getElementById("registrationForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusEl = document.getElementById("formStatus");
+    const defaultBtnText = submitBtn.textContent;
+
+    function setLoading(isLoading) {
+      submitBtn.disabled = isLoading;
+      submitBtn.textContent = isLoading ? "Submitting…" : defaultBtnText;
+    }
+
+    function showStatus(type, message) {
+      statusEl.hidden = false;
+      statusEl.className = "status " + type;
+      statusEl.textContent = message;
+    }
+
+    function showSuccess() {
+      setLoading(false);
+      form.reset();
+      showStatus("ok", "Thank you for registering! Our parish office will be in touch soon. God bless you.");
+    }
+
+    function showError() {
+      setLoading(false);
+      showStatus("err", "Something went wrong while submitting your registration. Please try again in a moment.");
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      setLoading(true);
+      statusEl.hidden = true;
+
+      const url = SCRIPT_URL + "?" + new URLSearchParams({
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        address: document.getElementById("address").value.trim()
+      });
+
+      fetch(url, { method: "GET", mode: "no-cors" })
+        .then(() => showSuccess())
+        .catch(() => showError());
+    });
+
+    // ===== OFFERING TABS & AMOUNTS (visual selection only) =====
+    document.querySelectorAll(".tab").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        document.querySelectorAll(".tab").forEach(function (t) {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+      });
+    });
+
+    document.querySelectorAll(".amount").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".amount").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+      });
+    });
+
+    // Payment link on the giving CTA
+    document.getElementById("giveBtn").href = PAYMENT_URL;
+  </script>
+</body>
+</html>
